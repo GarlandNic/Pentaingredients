@@ -171,7 +171,9 @@ public class GameScreen implements Screen {
 		rulesButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                showRulesDialog();
+            	RulesDialog d = new RulesDialog(skin, Gdx.files.internal("assets/rules.md"));
+            	d.show(metaStage);
+//                showRulesDialog();
             }
         });
 		mainTable.add(rulesButton).width(160).height(60).pad(10).align(Align.top);
@@ -586,7 +588,7 @@ public class GameScreen implements Screen {
         };
 
         // Ajouter du texte
-        rulesDialog.text(Gdx.files.internal("assets/rules.txt").readString());
+        rulesDialog.text(Gdx.files.internal("assets/rules.md").readString());
 
         // Ajouter un bouton "Fermer"
         rulesDialog.button("Fermer");

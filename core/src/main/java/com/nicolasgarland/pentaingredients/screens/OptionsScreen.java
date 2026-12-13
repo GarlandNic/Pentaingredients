@@ -63,7 +63,9 @@ public class OptionsScreen implements Screen {
         rulesButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                showRulesDialog();
+            	RulesDialog d = new RulesDialog(skin, Gdx.files.internal("assets/rules.md"));
+            	d.show(stage);
+//                showRulesDialog();
             }
         });
         returnButton.addListener(new ClickListener() {
@@ -88,7 +90,7 @@ public class OptionsScreen implements Screen {
         };
 
         // Ajouter du texte
-        rulesDialog.text(Gdx.files.internal("assets/rules.txt").readString());
+        rulesDialog.text(Gdx.files.internal("assets/rules.md").readString());
         // TODO écrire les règles
 
         // Ajouter un bouton "Fermer"
