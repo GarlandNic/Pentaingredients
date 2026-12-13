@@ -75,14 +75,14 @@ public class Positions {
 	}
 	
 	public void savePosition(int idLevel) {
-		String fileName = "posision" + idLevel + ".json";
+		String fileName = "position" + idLevel + ".json";
 		FileHandle file = Gdx.files.local(fileName);
        	file.writeString((new Json()).prettyPrint(this), false);
 	}
 	
 	public Positions loadPositions(int idLevel) {
     	Positions pos = this;
-        String fileName = "posision" + idLevel + ".json";
+        String fileName = "position" + idLevel + ".json";
         if (Gdx.files.local(fileName).exists()) {
             pos = (new Json()).fromJson(Positions.class, Gdx.files.local(fileName));
         } else {
